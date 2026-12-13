@@ -36,11 +36,11 @@ jobs:
           version=$(grep -m1 '^version:' manifest.yaml | awk '{print $2}')
           name=$(grep -m1 '^name:' manifest.yaml | awk '{print $2}')
           pkg="${name}-${version}.difypkg"
-          mkdir -p dist
-          /tmp/dify plugin package . -o "dist/${pkg}"
-          echo "PKG=dist/${pkg}" >> "$GITHUB_ENV"
-          unzip -l "dist/${pkg}"
-          sha256sum "dist/${pkg}"
+          mkdir -p /tmp/dist
+          /tmp/dify plugin package . -o "/tmp/dist/${pkg}"
+          echo "PKG=/tmp/dist/${pkg}" >> "$GITHUB_ENV"
+          unzip -Z "/tmp/dist/${pkg}"
+          sha256sum "/tmp/dist/${pkg}"
 
       - name: Run the Dify Marketplace validator
         run: |
@@ -55,7 +55,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: difypkg
-          path: dist/*.difypkg
+          path: /tmp/dist/*.difypkg
 
       - name: Attach the package to the release
         if: startsWith(github.ref, 'refs/tags/v')
