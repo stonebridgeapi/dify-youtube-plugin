@@ -31,14 +31,13 @@ jobs:
 
       - name: Package with the Dify plugin CLI
         run: |
-          curl -fsSL -o dify "https://github.com/langgenius/dify-plugin-daemon/releases/download/${CLI_VERSION}/dify-plugin-linux-amd64"
-          chmod +x dify
+          curl -fsSL -o /tmp/dify "https://github.com/langgenius/dify-plugin-daemon/releases/download/${CLI_VERSION}/dify-plugin-linux-amd64"
+          chmod +x /tmp/dify
           version=$(grep -m1 '^version:' manifest.yaml | awk '{print $2}')
           name=$(grep -m1 '^name:' manifest.yaml | awk '{print $2}')
           pkg="${name}-${version}.difypkg"
           mkdir -p dist
-          ./dify plugin package . -o "dist/${pkg}"
-          rm dify
+          /tmp/dify plugin package . -o "dist/${pkg}"
           echo "PKG=dist/${pkg}" >> "$GITHUB_ENV"
           unzip -l "dist/${pkg}"
           sha256sum "dist/${pkg}"
