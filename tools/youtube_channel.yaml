@@ -1,0 +1,61 @@
+identity:
+  name: youtube_channel
+  author: stonebridgeapi
+  label:
+    en_US: YouTube Channel
+    zh_Hans: YouTube 频道
+description:
+  human:
+    en_US: Get YouTube channel details - subscribers, video count, total views, join date, country, description and links - by channel link, handle or search query, optionally with the latest videos. $0.001 per channel returned.
+    zh_Hans: 通过频道链接、账号名或搜索词获取 YouTube 频道信息，包括订阅数、视频数、总播放量、加入日期、国家、简介和链接，可选附带最新视频。每返回一个频道 0.001 美元。
+  llm: Get details of YouTube channels - subscriber count, video count, total views, join date, country, description and links. Look up channels by link or @handle, or find channels by a search query. Can include each channel's latest videos.
+parameters:
+  - name: channels
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Channels
+      zh_Hans: 频道
+    human_description:
+      en_US: Channel links or @handles, separated by commas or new lines. Leave empty to search instead.
+      zh_Hans: 频道链接或 @账号名，用逗号或换行分隔。留空则改为搜索。
+    llm_description: YouTube channel links or @handles, separated by commas. Use this or search_query.
+  - name: search_query
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Search query
+      zh_Hans: 搜索词
+    human_description:
+      en_US: Find channels that match this query, for example "home cooking".
+      zh_Hans: 查找与此搜索词匹配的频道，例如 "home cooking"。
+    llm_description: Optional query to find YouTube channels by topic or name. Use this or channels.
+  - name: max_channels
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 50
+    form: form
+    label:
+      en_US: Max channels from search
+      zh_Hans: 搜索返回的最大频道数
+    human_description:
+      en_US: How many channels to return for the search query (1-50).
+      zh_Hans: 搜索词最多返回多少个频道（1-50）。
+  - name: include_latest_videos
+    type: boolean
+    required: false
+    default: false
+    form: form
+    label:
+      en_US: Include latest videos
+      zh_Hans: 包含最新视频
+    human_description:
+      en_US: Also list each channel's 10 latest videos (no extra cost).
+      zh_Hans: 同时列出每个频道最新的 10 个视频（不额外收费）。
+extra:
+  python:
+    source: tools/youtube_channel.py

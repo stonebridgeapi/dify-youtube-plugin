@@ -1,0 +1,66 @@
+name: package
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    env:
+      CLI_VERSION: 0.6.17
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests and lint
+        run: |
+          python -m pip install --quiet -r requirements.txt pytest ruff
+          ruff check .
+          ruff format --check .
+          python -m pytest -q -p no:cacheprovider tests
+
+      - name: Package with the Dify plugin CLI
+        run: |
+          curl -fsSL -o dify "https://github.com/langgenius/dify-plugin-daemon/releases/download/${CLI_VERSION}/dify-plugin-linux-amd64"
+          chmod +x dify
+          version=$(grep -m1 '^version:' manifest.yaml | awk '{print $2}')
+          name=$(grep -m1 '^name:' manifest.yaml | awk '{print $2}')
+          pkg="${name}-${version}.difypkg"
+          mkdir -p dist
+          ./dify plugin package . -o "dist/${pkg}"
+          rm dify
+          echo "PKG=dist/${pkg}" >> "$GITHUB_ENV"
+          unzip -l "dist/${pkg}"
+          sha256sum "dist/${pkg}"
+
+      - name: Run the Dify Marketplace validator
+        run: |
+          git clone --depth 1 https://github.com/langgenius/dify-marketplace-toolkit /tmp/toolkit
+          if ! command -v yq >/dev/null 2>&1; then
+            sudo curl -fsSL -o /usr/local/bin/yq https://github.com/mikefarah/yq/releases/download/v4.44.5/yq_linux_amd64
+            sudo chmod +x /usr/local/bin/yq
+          fi
+          python3 /tmp/toolkit/validator/validate-difypkg.py "$PKG" --output-dir /tmp/report
+          cat /tmp/report/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: difypkg
+          path: dist/*.difypkg
+
+      - name: Attach the package to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$PKG" --title "$GITHUB_REF_NAME" --notes "Dify plugin package built from $GITHUB_SHA with Dify plugin CLI ${CLI_VERSION}." || gh release upload "$GITHUB_REF_NAME" "$PKG" --clobber

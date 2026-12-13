@@ -1,0 +1,70 @@
+identity:
+  name: youtube_comments
+  author: stonebridgeapi
+  label:
+    en_US: YouTube Comments
+    zh_Hans: YouTube 评论
+description:
+  human:
+    en_US: Get the comments of a YouTube video with author, likes, reply count and time, optionally with replies. $0.001 per comment returned.
+    zh_Hans: 获取 YouTube 视频的评论，包含作者、点赞数、回复数和时间，可选包含回复。每返回一条评论 0.001 美元。
+  llm: Get the public comments of one YouTube video, sorted by top or newest. Returns each comment's text, author, like count, reply count, time and whether it is pinned. Replies can be included.
+parameters:
+  - name: video
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Video
+      zh_Hans: 视频
+    human_description:
+      en_US: A YouTube video link or video ID.
+      zh_Hans: YouTube 视频链接或视频 ID。
+    llm_description: A YouTube video link or 11-character video ID.
+  - name: max_comments
+    type: number
+    required: false
+    default: 50
+    min: 1
+    max: 500
+    form: form
+    label:
+      en_US: Max comments
+      zh_Hans: 最大评论数
+    human_description:
+      en_US: How many comments to return, replies included (1-500).
+      zh_Hans: 返回多少条评论，包含回复（1-500）。
+  - name: sort_by
+    type: select
+    required: false
+    default: top
+    form: form
+    label:
+      en_US: Sort by
+      zh_Hans: 排序方式
+    human_description:
+      en_US: Top comments or newest first.
+      zh_Hans: 热门评论或最新优先。
+    options:
+      - value: top
+        label:
+          en_US: Top
+          zh_Hans: 热门
+      - value: newest
+        label:
+          en_US: Newest
+          zh_Hans: 最新
+  - name: include_replies
+    type: boolean
+    required: false
+    default: false
+    form: form
+    label:
+      en_US: Include replies
+      zh_Hans: 包含回复
+    human_description:
+      en_US: Also return replies under each comment. Replies count toward the max comments.
+      zh_Hans: 同时返回每条评论下的回复。回复计入最大评论数。
+extra:
+  python:
+    source: tools/youtube_comments.py

@@ -1,0 +1,86 @@
+identity:
+  name: youtube_search
+  author: stonebridgeapi
+  label:
+    en_US: YouTube Search
+    zh_Hans: YouTube 搜索
+description:
+  human:
+    en_US: Search YouTube and get videos with title, channel, views, upload time and duration, optionally with each video's transcript. $0.0015 per result, plus $0.002 per transcript when transcripts are on.
+    zh_Hans: 搜索 YouTube，返回视频的标题、频道、播放量、上传时间和时长，可选附带每个视频的字幕。每条结果 0.0015 美元，开启字幕时每份字幕另加 0.002 美元。
+  llm: Search YouTube for videos matching a query. Returns ranked results with title, URL, channel, view count, upload time, duration and a description snippet, and optionally the transcript of each video.
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Search query
+      zh_Hans: 搜索词
+    human_description:
+      en_US: What to search for on YouTube.
+      zh_Hans: 要在 YouTube 上搜索的内容。
+    llm_description: The YouTube search query.
+  - name: max_results
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 50
+    form: form
+    label:
+      en_US: Max results
+      zh_Hans: 最大结果数
+    human_description:
+      en_US: How many videos to return (1-50).
+      zh_Hans: 返回多少个视频（1-50）。
+  - name: upload_date
+    type: select
+    required: false
+    default: any
+    form: form
+    label:
+      en_US: Upload date
+      zh_Hans: 上传时间
+    human_description:
+      en_US: Only return videos uploaded within this period.
+      zh_Hans: 只返回在此时间范围内上传的视频。
+    options:
+      - value: any
+        label:
+          en_US: Any time
+          zh_Hans: 不限
+      - value: hour
+        label:
+          en_US: Last hour
+          zh_Hans: 过去一小时
+      - value: today
+        label:
+          en_US: Today
+          zh_Hans: 今天
+      - value: week
+        label:
+          en_US: This week
+          zh_Hans: 本周
+      - value: month
+        label:
+          en_US: This month
+          zh_Hans: 本月
+      - value: year
+        label:
+          en_US: This year
+          zh_Hans: 今年
+  - name: include_transcripts
+    type: boolean
+    required: false
+    default: false
+    form: form
+    label:
+      en_US: Include transcripts
+      zh_Hans: 包含字幕
+    human_description:
+      en_US: Also fetch the transcript of each result ($0.002 per transcript returned).
+      zh_Hans: 同时获取每条结果的字幕（每返回一份字幕 0.002 美元）。
+extra:
+  python:
+    source: tools/youtube_search.py

@@ -1,0 +1,78 @@
+identity:
+  name: youtube_transcript
+  author: stonebridgeapi
+  label:
+    en_US: YouTube Transcript
+    zh_Hans: YouTube 字幕
+description:
+  human:
+    en_US: Get the transcript of one or more YouTube videos, or of the latest videos in a channel or playlist. $0.002 per transcript returned; videos without a transcript are free.
+    zh_Hans: 获取一个或多个 YouTube 视频的字幕，或频道、播放列表中最新视频的字幕。每返回一份字幕 0.002 美元；没有字幕的视频不收费。
+  llm: Get the transcript (captions) of YouTube videos. Accepts video links (watch, youtu.be, shorts, live, embed), 11-character video IDs, channel links (youtube.com/@name) and playlist links, separated by commas. Returns the transcript text, language, whether the captions are auto-generated, and the video title and channel.
+parameters:
+  - name: videos
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Videos
+      zh_Hans: 视频
+    human_description:
+      en_US: One or more YouTube video links or video IDs, separated by commas or new lines. A channel or playlist link returns transcripts for its latest videos.
+      zh_Hans: 一个或多个 YouTube 视频链接或视频 ID，用逗号或换行分隔。频道或播放列表链接会返回其最新视频的字幕。
+    llm_description: YouTube video links or 11-character video IDs, separated by commas. Channel links (youtube.com/@name) and playlist links are also accepted.
+  - name: language
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Language
+      zh_Hans: 语言
+    human_description:
+      en_US: Optional language code, for example en, es or pt-BR. Several codes in order of preference also work, for example "de, en". Leave empty for the video's default transcript.
+      zh_Hans: 可选的语言代码，例如 en、es 或 pt-BR。也可以按优先顺序填写多个代码，例如 "de, en"。留空则返回视频的默认字幕。
+    llm_description: Optional caption language code such as en or pt-BR, or several codes in order of preference such as "de, en". Omit to get the video's default transcript.
+  - name: output_format
+    type: select
+    required: false
+    default: text
+    form: form
+    label:
+      en_US: Output format
+      zh_Hans: 输出格式
+    human_description:
+      en_US: Plain text, timestamped segments, or SRT / WebVTT subtitles.
+      zh_Hans: 纯文本、带时间戳的片段，或 SRT / WebVTT 字幕。
+    options:
+      - value: text
+        label:
+          en_US: Plain text
+          zh_Hans: 纯文本
+      - value: segments
+        label:
+          en_US: Timestamped segments
+          zh_Hans: 带时间戳的片段
+      - value: srt
+        label:
+          en_US: SRT subtitles
+          zh_Hans: SRT 字幕
+      - value: vtt
+        label:
+          en_US: WebVTT subtitles
+          zh_Hans: WebVTT 字幕
+  - name: max_videos
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 100
+    form: form
+    label:
+      en_US: Videos per channel or playlist
+      zh_Hans: 每个频道或播放列表的视频数
+    human_description:
+      en_US: How many of the latest videos to take from each channel or playlist link (1-100). Single video links are not affected.
+      zh_Hans: 每个频道或播放列表链接取多少个最新视频（1-100）。单个视频链接不受影响。
+extra:
+  python:
+    source: tools/youtube_transcript.py

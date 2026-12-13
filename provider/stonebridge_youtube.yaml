@@ -1,0 +1,37 @@
+identity:
+  author: stonebridgeapi
+  name: stonebridge_youtube
+  label:
+    en_US: Stonebridge YouTube Transcripts
+    zh_Hans: Stonebridge YouTube 字幕
+  description:
+    en_US: "YouTube transcripts, search, comments, video details and channel data. Runs Stonebridge's Actors on Apify with your own Apify API token; the transcript tool costs $0.002 per transcript returned."
+    zh_Hans: "YouTube 字幕、搜索、评论、视频详情和频道数据。使用你自己的 Apify API 令牌在 Apify 上运行 Stonebridge 的 Actor；字幕工具每返回一份字幕 0.002 美元。"
+  icon: icon.svg
+  tags:
+    - videos
+    - search
+    - social
+credentials_for_provider:
+  apify_api_token:
+    type: secret-input
+    required: true
+    label:
+      en_US: Apify API token
+      zh_Hans: Apify API 令牌
+    placeholder:
+      en_US: Paste your Apify API token
+      zh_Hans: 粘贴你的 Apify API 令牌
+    help:
+      en_US: Get your token in Apify Console under Settings > API & Integrations. Runs are billed to your Apify account; the free plan includes $5 of usage each month.
+      zh_Hans: 在 Apify Console 的 Settings > API & Integrations 中获取令牌。运行费用计入你的 Apify 账户；免费套餐每月包含 5 美元用量。
+    url: https://console.apify.com/settings/integrations
+tools:
+  - tools/youtube_transcript.yaml
+  - tools/youtube_search.yaml
+  - tools/youtube_comments.yaml
+  - tools/youtube_video_details.yaml
+  - tools/youtube_channel.yaml
+extra:
+  python:
+    source: provider/stonebridge_youtube.py

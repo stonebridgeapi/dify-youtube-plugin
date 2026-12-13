@@ -1,0 +1,16 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+tests/
+scripts/
+*.difypkg
+.git/
+.gitignore
+.github/
+.DS_Store
+ruff.toml
+pyproject.toml

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <title>Stonebridge</title>
+  <rect width="400" height="400" rx="72" fill="#121110"/>
+  <defs>
+    <mask id="arch">
+      <rect width="400" height="400" fill="#fff"/>
+      <circle cx="200" cy="296" r="118" fill="#000"/>
+    </mask>
+  </defs>
+  <rect x="40" y="105" width="320" height="38" fill="#f05a38"/>
+  <g mask="url(#arch)" fill="#f3f0ea">
+    <rect x="40" y="155" width="320" height="38"/>
+    <rect x="40" y="205" width="320" height="38"/>
+    <rect x="40" y="255" width="320" height="38"/>
+  </g>
+</svg>

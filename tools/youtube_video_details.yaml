@@ -1,0 +1,50 @@
+identity:
+  name: youtube_video_details
+  author: stonebridgeapi
+  label:
+    en_US: YouTube Video Details
+    zh_Hans: YouTube 视频详情
+description:
+  human:
+    en_US: Get title, description, views, likes, comment count, publish date, duration and channel for YouTube videos, optionally with transcripts. $0.0015 per video, plus $0.002 per transcript when transcripts are on.
+    zh_Hans: 获取 YouTube 视频的标题、简介、播放量、点赞数、评论数、发布日期、时长和频道信息，可选附带字幕。每个视频 0.0015 美元，开启字幕时每份字幕另加 0.002 美元。
+  llm: Get details of YouTube videos - title, description, view count, like count, comment count, publish date, duration, channel name and subscriber count - and optionally the transcript. Accepts video links, video IDs, channel links and playlist links, separated by commas.
+parameters:
+  - name: videos
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Videos
+      zh_Hans: 视频
+    human_description:
+      en_US: One or more YouTube video links or video IDs, separated by commas or new lines. A channel or playlist link returns its latest videos.
+      zh_Hans: 一个或多个 YouTube 视频链接或视频 ID，用逗号或换行分隔。频道或播放列表链接会返回其最新视频。
+    llm_description: YouTube video links or 11-character video IDs, separated by commas. Channel links (youtube.com/@name) and playlist links are also accepted.
+  - name: include_transcripts
+    type: boolean
+    required: false
+    default: false
+    form: form
+    label:
+      en_US: Include transcripts
+      zh_Hans: 包含字幕
+    human_description:
+      en_US: Also fetch each video's transcript ($0.002 per transcript returned).
+      zh_Hans: 同时获取每个视频的字幕（每返回一份字幕 0.002 美元）。
+  - name: max_videos
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 100
+    form: form
+    label:
+      en_US: Videos per channel or playlist
+      zh_Hans: 每个频道或播放列表的视频数
+    human_description:
+      en_US: How many of the latest videos to take from each channel or playlist link (1-100). Single video links are not affected.
+      zh_Hans: 每个频道或播放列表链接取多少个最新视频（1-100）。单个视频链接不受影响。
+extra:
+  python:
+    source: tools/youtube_video_details.py
